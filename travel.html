@@ -41,7 +41,7 @@
                 <h1>Travel Ready Bundle</h1>
                 <div class="price">$49.00</div>
                 <div class="buy-row">
-                    <button id="add-button" type="button">Add to bag</button>
+                    <button id="add-button" type="button">Add to cart</button>
                 </div>
             </div>
         </section>
@@ -52,8 +52,8 @@
         const cartCount = document.getElementById('cart-count');
         document.getElementById('add-button').addEventListener('click', function () {
             if (cartCount) cartCount.textContent = Number(cartCount.textContent) + 1;
-            this.textContent = 'Your item has been added to bag';
-            window.setTimeout(() => { this.textContent = 'Add to bag'; }, 1500);
+            this.textContent = 'Your item has been added to cart';
+            window.setTimeout(() => { this.textContent = 'Add to cart'; }, 1500);
         });
     </script>
 </body>

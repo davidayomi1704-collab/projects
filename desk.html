@@ -547,7 +547,7 @@
                 </div>
 
                 <div class="cta-row">
-                    <button class="primary" type="button">Add to bag</button>
+                    <button class="primary" type="button">Add to cart</button>
                 </div>
                 <p class="cart-status" role="status" aria-live="polite"></p>
 
@@ -603,8 +603,8 @@
         const cartStatus = document.querySelector('.cart-status');
 
         addToBagButton.addEventListener('click', () => {
-            cartStatus.textContent = 'Minimal Desk Essentials added to your bag.';
-            addToBagButton.textContent = 'Added to bag ✓';
+            cartStatus.textContent = 'Minimal Desk Essentials added to your cart.';
+            addToBagButton.textContent = 'Added to cart ✓';
         });
 
         function selectThumbnail(thumbnail) {

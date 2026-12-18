@@ -240,7 +240,7 @@
             living feel more comfortable and elegant.
           </p>
           <div class="purchase">
-            <button class="primary" type="button">Add to bag</button>
+            <button class="primary" type="button">Add to cart</button>
           </div>
           <p class="bag-message" role="status" aria-live="polite"></p>
           <hr class="rule" />
@@ -256,7 +256,7 @@
       const productName = document.querySelector('h1').textContent;
 
       addButton.addEventListener('click', () => {
-        bagMessage.textContent = `${productName} has been added to your bag.`;
+        bagMessage.textContent = `${productName} has been added to your cart.`;
       });
 
       function selectImage(thumbnail) {

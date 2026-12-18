@@ -7,9 +7,18 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
+     <!-- LOADING SCREEN -->
+    <div class="loader">
+      <div class="spinner"></div>
+      <p>Loading CartPulse...</p>
+    </div>
+
+    <header style="min-height: 120px;">
         <nav>
             <p>CartPulse</p>
+            <button id="cart-toggle" type="button" aria-label="Open shopping cart">
+                Cart (<span id="cart-count">0</span>)
+            </button>
             <a href="about.html">About Us</a>
         </nav>
     </header>
@@ -22,7 +31,7 @@
                         !</h2>
                 </div>
                 <div class="hero-visual">
-                    <img src="good.jfif" alt="a woman holding a shopping bag">
+                    <img src="images/good.jfif" alt="a woman holding a shopping bag">
                 </div>
             </div>
         </section>
@@ -34,17 +43,15 @@
                         <div class="product-details">
                             <h2>Modern Home Decor Set</h2>
                             <div class="price">$79.99</div>
-                            <p>Fresh and stylish essentials for your home, designed to make everyday living feel more comfortable and elegant.</p>
                             <a href="bed.html" class="buy-btn">View item</a>
                         </div>
-                    </div>                        
-            
+                </div>                        
+
             <div class="product-card">
                 <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80" alt="Bright modern office workspace">
                 <div class="product-details">
                     <h2>Minimal Desk Essentials</h2>
                     <div class="price">$89.00</div>
-                    <p>Upgrade your workspace with clean, functional accessories that make productivity feel effortless.</p>
                     <a href="desk.html" class="buy-btn">View item</a>
                 </div>
             </div>
@@ -53,7 +60,6 @@
                 <div class="product-details">
                     <h2>Travel Ready Bundle</h2>
                     <div class="price">$94.99</div>
-                    <p>Everything you need for a stylish getaway, from compact gear to practical pieces for daily adventures.</p>
                     <a href="travel.html" class="buy-btn">View item</a>
                 </div>
             </div>
@@ -62,19 +68,53 @@
                 <div class="product-details">
                     <h2>Cozy Living Essentials</h2>
                     <div class="price">$69.50</div>
-                    <p>Bring warmth and comfort into your everyday spaces with thoughtful accents and practical home upgrades.</p>
                     <a href="cozy.html" class="buy-btn">View item</a>
                 </div>
             </div>
             </div>
+
+     <div class="products second-row">
+                <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=80" alt="Red athletic sneaker">
+                        <div class="product-details">
+                            <h2>Everyday Runner Sneakers</h2>
+                            <div class="price">$64.99</div>
+                            <a href="sneakers.html" class="buy-btn">View item</a>
+                        </div>
+                </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80" alt="Modern wristwatch">
+                <div class="product-details">
+                    <h2>Classic Silver Watch</h2>
+                    <div class="price">$119.00</div>
+                    <a href="silveer.html" class="buy-btn">View item</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=1200&q=80" alt="Wooden chair in a modern room">
+                <div class="product-details">
+                    <h2>Scandinavian Accent Chair</h2>
+                    <div class="price">$129.99</div>
+                    <a href="cozy.html" class="buy-btn">View item</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=1200&q=80" alt="Natural skincare bottles">
+                <div class="product-details">
+                    <h2>Daily Self-Care Kit</h2>
+                    <div class="price">$54.50</div>
+                    <a href="desk.html" class="buy-btn">View item</a>
+                </div>
+            </div>
+            </div>
+
         </section>
     <footer>
         <div class="footer-info">
             <div>
                 <h3>CartPulse</h3>
                 <p>Smart finds for everyday living.</p>
-            </div>
-            <div>
                 <h4>Customer Care</h4>
                 <a href="about.html">About Us</a>
                 <a href="mailto:hello@cartpulse.com">hello@cartpulse.com</a>
@@ -83,9 +123,12 @@
             <div>
                 <h4>Visit</h4>
                 <p>123 Market Street, New York, NY</p>
+                <p>© 2023 CartPulse. All rights reserved.</p>
             </div>
+            
         </div>
-        <p>© 2023 CartPulse. All rights reserved.</p>
+        
     </footer>
+
 </body>
 </html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        const heroImage = document.querySelector('.hero img');
+
+        document.querySelectorAll('.card img').forEach(image => {
+            image.setAttribute('role', 'button');
+            image.setAttribute('tabindex', '0');
+            image.setAttribute('aria-label', 'Show ' + image.alt);
+
+            const showImage = () => {
+                heroImage.src = image.src;
+                heroImage.alt = image.alt;
+                document.querySelector('.hero').scrollIntoView({ behavior: 'smooth' });
+            };
+
+            image.addEventListener('click', showImage);
+            image.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventEventDefault();
+                    showImage();
+                }
+            });
+        });
+
+        document.querySelectorAll('.cart-button').forEach(button => {
+            button.addEventListener('click', () => {
+                button.textContent = 'Added to cart';
+                button.setAttribute('aria-live', 'polite');
+            });
+        });
+    </script>
+</body>
+</html>

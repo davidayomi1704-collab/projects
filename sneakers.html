@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Street Sole | Sneakers</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; color: #202020; background: #f7f6f3; font-family: Arial, sans-serif; }
+        header { padding: 22px 8%; display: flex; justify-content: space-between; align-items: center; background: #fff; }
+        .logo { font-size: 1.35rem; font-weight: 800; letter-spacing: 1px; }
+        nav a { margin-left: 24px; color: #333; text-decoration: none; }
+        main { max-width: 1150px; margin: auto; padding: 48px 24px 70px; }
+        .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+        .hero img { width: 100%; border-radius: 18px; object-fit: cover; box-shadow: 0 16px 35px #0002; }
+        .eyebrow { color: #d72e32; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; font-size: .8rem; }
+        h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.03; margin: 14px 0; }
+        .description { color: #666; line-height: 1.7; max-width: 440px; }
+        .price { font-size: 1.35rem; font-weight: 700; margin: 20px 0; }
+        button { border: 0; border-radius: 7px; padding: 14px 24px; color: white; background: #d72e32; font-size: 1rem; font-weight: 700; cursor: pointer; }
+        button:hover { background: #b91f25; }
+        h2 { margin: 64px 0 22px; font-size: 1.8rem; }
+        .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+        .card { padding: 14px; border-radius: 14px; background: white; box-shadow: 0 8px 24px #0001; }
+        .card img { width: 100%; aspect-ratio: 1 / .78; object-fit: cover; border-radius: 10px; cursor: pointer; }
+        .card h3 { margin: 15px 0 6px; }
+        .card .price { margin: 8px 0 14px; font-size: 1.1rem; }
+        .card button { width: 100%; padding: 11px; }
+        @media (max-width: 700px) {
+            header { padding: 18px 5%; }
+            nav a { margin-left: 10px; }
+            .hero { grid-template-columns: 1fr; gap: 26px; }
+            main { padding-top: 28px; }
+            .products { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">CARTPLUSE</div>
+        <nav><a href="#home">Home</a><a href="#collection">Collection</a></nav>
+    </header>
+    <main>
+        <section class="hero" id="home">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="Red and white athletic sneaker">
+            <div>
+                <div class="eyebrow">Fresh drop · New season</div>
+                <h1>Make your move.</h1>
+                <p class="description">Bold color, cushioned comfort, and a classic sporty look made to stand out. Find your new everyday favorite.</p>
+                <div class="price">$120.00</div>
+                <button class="cart-button" type="button">Add to cart</button>
+            </div>
+        </section>
+        <section id="collection">
+            <h2>More to love</h2>
+            <div class="products">
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Red and white running sneaker">
+                    <h3>Air Runner Red</h3><div class="price">$120.00</div>
+                    <button class="cart-button" type="button">Add to cart</button>
+                </article>
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Modern low-top sneaker">
+                    <h3>City Low</h3><div class="price">$105.00</div>
+                    <button class="cart-button" type="button">Add to cart</button>
+                </article>
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Colorful athletic sneakers">
+                    <h3>Street Classic</h3><div class="price">$115.00</div>
+                    <button class="cart-button" type="button">Add to cart</button>
+                </article>
+            </div>
+        </section>
+    </main>
+    <script>
+        const heroImage = document.querySelector('.hero img');
+
+        document.querySelectorAll('.card img').forEach(image => {
+            image.setAttribute('role', 'button');
+            image.setAttribute('tabindex', '0');
+            image.setAttribute('aria-label', 'Show ' + image.alt);
+
+            const showImage = () => {
+                heroImage.src = image.src;
+                heroImage.alt = image.alt;
+                document.querySelector('.hero').scrollIntoView({ behavior: 'smooth' });
+            };
+
+            image.addEventListener('click', showImage);
+            image.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventEventDefault();
+                    showImage();
+                }
+            });
+        });
+
+        document.querySelectorAll('.cart-button').forEach(button => {
+            button.addEventListener('click', () => {
+                button.textContent = 'Added to cart';
+                button.setAttribute('aria-live', 'polite');
+            });
+        });
+    </script>
+</body>
+</html>
